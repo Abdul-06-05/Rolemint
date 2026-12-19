@@ -1,0 +1,8 @@
+{% extends 'base.html' %}{% block content %}<div class="row heading"><h1>My postings</h1><a class="btn" href="/manage/new/">+ Post a job</a></div>
+<div class="table">{% for job in jobs %}<div class="row posting"><div><h3><a href="{% url 'detail' job.pk %}">{{ job }}</a></h3><small>{{ job.city }} · Deadline {{ job.deadline }}</small></div>
+{% if job.available %}<span class="status Hired">Open</span>{% else %}<span class="status">Closed</span>{% endif %}
+<div class="actions"><a href="/applications/?job={{ job.pk }}">{{ job.applicant_count }} applicants</a>
+<a class="outline" href="{% url 'job_edit' job.pk %}">Edit</a>
+{% if not job.applicant_count %}<form method="post" action="{% url 'job_delete' job.pk %}" data-confirm="Delete this posting permanently?">{% csrf_token %}<button class="outline danger">Delete</button></form>{% endif %}</div></div>
+{% empty %}<div class="empty"><h3>No postings yet</h3><a href="/manage/new/">Post your first opening →</a></div>{% endfor %}</div>
+{% if jobs %}<p>To close a job and keep its applications, edit it and clear Published.</p>{% endif %}{% endblock %}

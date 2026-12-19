@@ -1,0 +1,12 @@
+{% extends 'base.html' %}{% block content %}<a href="/applications/">← Applications</a><div class="split section"><article class="copy">
+<a href="{% url 'detail' app.job_id %}">{{ app.job }} · {{ app.job.company }} ↗</a>
+<h1>{{ app.candidate }}</h1><p>{{ app.candidate.email }}</p>
+{% with p=app.candidate.profile %}{% if p %}<h3>{{ p.headline }}</h3><p>{{ p.city }}</p><p>{{ p.skills }}</p>{{ p.bio|linebreaks }}{% endif %}{% endwith %}
+{% if app.cover %}<hr><h3>Cover letter</h3>{{ app.cover|linebreaks }}{% endif %}
+<a class="btn" href="{% url 'download' app.pk %}">{% include "icon.html" with name="download" %}Download résumé</a></article>
+<article><small class="kicker">Current stage</small><h2>{{ app.status }}</h2>
+{% if options and user.can_decide or options and user.candidate %}<form class="stage" method="post" action="{% url 'change' app.pk %}" data-confirm="Update this application? Final decisions and withdrawals cannot be reversed.">{% csrf_token %}
+<input type="hidden" name="previous" value="{{ app.status }}">
+{% if user.candidate %}<input type="hidden" name="status" value="Withdrawn"><button class="outline">Withdraw application</button>
+{% else %}<select aria-label="New stage" name="status" required><option value="">Choose stage</option>{% for option in options %}<option>{{ option }}</option>{% endfor %}</select><button>Update status</button>{% endif %}</form>{% endif %}
+<hr><h3>History</h3><ol class="timeline">{% for event in app.events.all %}<li>{{ event.stage }}<small>{{ event.created }}</small></li>{% endfor %}</ol></article></div>{% endblock %}

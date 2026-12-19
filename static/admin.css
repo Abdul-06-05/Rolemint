@@ -1,0 +1,13 @@
+html:root,html[data-theme]{
+ --primary:#4b48b8;--secondary:#191932;--accent:#d6d4ff;
+ --header-bg:#10142b;--header-color:white;--header-link-color:white;
+ --breadcrumbs-bg:#383681;--button-bg:#574be0;--button-hover-bg:#3b31ad;
+ --default-button-bg:#5346da;--default-button-hover-bg:#3426b0;
+ --font-family-primary:"Segoe UI",Arial,sans-serif
+}
+html[data-theme=light]{--link-fg:#493dc2;--link-selected-fg:#4e419c;--selected-row:#eeedff}
+#header{padding-block:19px}#site-name strong{font-weight:400;font-size:15px;color:#b4b4dc}
+.module,.submit-row,#changelist{border-radius:12px;overflow:auto}
+#content h1{font-weight:600;letter-spacing:-.04em}
+#content td,#content th{padding:13px}
+input[type=submit],.button{border-radius:8px}

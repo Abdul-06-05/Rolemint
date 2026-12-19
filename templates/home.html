@@ -1,0 +1,10 @@
+{% extends 'base.html' %}{% load static %}{% block content %}
+<section class="hero"><div class="intro">
+<span class="eyebrow">{% include 'icon.html' with name='star' %} Rolemint careers</span>
+<h1>Find work that<br><em>fits your life.</em></h1>
+<p>Explore opportunities, save your shortlist and follow every application from one workspace.</p>
+<form class="search hero-search" action="{% url 'listings' %}"><label>{% include 'icon.html' with name='search' %}{{ filters.q }}</label><label>{% include 'icon.html' with name='pin' %}{{ filters.city }}</label><button>Search jobs</button></form>
+<div class="suggest">Explore <a href="/jobs/?mode=Remote">Remote</a><a href="/jobs/?kind=Full-time">Full-time</a><a href="/jobs/?kind=Internship">Internships</a></div></div>
+<img src="{% static 'orbit.svg' %}" alt=""></section>
+<div class="row section"><div><small class="kicker">Job board</small><h2>Latest openings</h2></div><a href="/jobs/">View all jobs →</a></div>
+{% include 'cards.html' %}{% endblock %}

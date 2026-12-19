@@ -1,0 +1,6 @@
+{% load portal_ui %}<div class="grid cards">{% for job in jobs %}<article class="job">
+<div class="company"><span class="avatar">{{ job.company.name|first|upper }}</span><div><a href="{% url 'company' job.company_id %}">{{ job.company }}</a><small>{{ job.created|timesince }} ago</small></div>{% include 'bookmark.html' %}</div>
+<h3><a href="{% url 'detail' job.pk %}">{{ job }}</a></h3>
+<div class="tags"><span>{% include 'icon.html' with name='pin' %}{{ job.city }}</span><span>{{ job.mode }}</span><span>{{ job.kind }}</span></div>
+<div class="pay"><strong>{% if job.salary != None %}{{ job.salary|money }} <small>/ year</small>{% else %}Pay undisclosed{% endif %}</strong><a href="{% url 'detail' job.pk %}">{% if job.available %}View job{% else %}Closed{% endif %} →</a></div></article>
+{% empty %}<div class="empty">{% include 'icon.html' with name='bag' %}<h3>No jobs to display</h3>{% if filters.is_bound %}<p>Try a wider search or remove some filters.</p><a href="/jobs/">Clear filters</a>{% elif user.recruiter %}<a href="/manage/new/">Post an opening</a>{% elif not user.is_authenticated %}<a href="/register/?role=recruiter">Register as an employer</a>{% else %}<a href="/jobs/">Browse openings</a>{% endif %}</div>{% endfor %}</div>

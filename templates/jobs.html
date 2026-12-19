@@ -1,0 +1,5 @@
+{% extends 'base.html' %}{% block content %}
+<small class="kicker">Job board</small><h1>{% if filters %}Find jobs{% else %}Saved jobs{% endif %}</h1>
+{% if filters %}<form class="search filters"><label>{% include 'icon.html' with name='search' %}{{ filters.q }}</label><label>{% include 'icon.html' with name='pin' %}{{ filters.city }}</label>{{ filters.mode }}{{ filters.kind }}{{ filters.minimum }}<button>Search</button></form>{{ filters.errors }}{% endif %}
+<div class="row section"><h3>{{ results.paginator.count }} job{{ results.paginator.count|pluralize }} {% if filters %}found{% else %}saved{% endif %}</h3>{% if filters %}<a href="/jobs/">Reset filters</a>{% else %}<a href="/jobs/">Find more jobs →</a>{% endif %}</div>
+{% include 'cards.html' %}{% endblock %}

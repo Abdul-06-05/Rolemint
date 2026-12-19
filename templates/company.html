@@ -1,0 +1,3 @@
+{% extends 'base.html' %}{% block content %}<article class="copy"><div class="company"><span class="avatar">{{ company.name|first|upper }}</span><small class="kicker">Company profile</small></div><h1>{{ company }}</h1><p>{{ company.city }}</p>{{ company.about|linebreaks }}
+{% if company.website %}<a href="{{ company.website }}" rel="noopener noreferrer">Visit website ↗</a>{% endif %}</article>
+<h2 class="section">Open positions</h2>{% include 'cards.html' %}{% endblock %}

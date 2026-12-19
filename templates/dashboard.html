@@ -1,0 +1,20 @@
+{% extends 'base.html' %}{% block content %}
+<div class="row heading"><div><small class="kicker">{% now "l, j F Y" %}</small><h1>Welcome, {% firstof user.first_name user.username %}</h1></div>
+{% if user.is_staff %}<a class="btn" href="/admin/">Administration →</a>{% elif user.recruiter %}<a class="btn" href="/manage/new/">{% include 'icon.html' with name='plus' %} Post a job</a>{% else %}<a class="btn" href="/jobs/">{% include 'icon.html' with name='search' %} Find jobs</a>{% endif %}</div>
+<div class="stats">
+{% if user.can_review %}<a href="/applications/"><i>{% include 'icon.html' with name='file' %}</i>Applications<strong>{{ total }}</strong></a>{% endif %}
+{% if user.candidate %}<a href="/saved/"><i>{% include 'icon.html' with name='bookmark' %}</i>Saved jobs<strong>{{ job_count }}</strong></a>
+{% elif user.recruiter or perms.portal.view_job %}<a href="{% if user.is_staff %}/admin/portal/job/{% else %}/manage/{% endif %}"><i>{% include 'icon.html' with name='bag' %}</i>Open jobs<strong>{{ active }}</strong></a>{% endif %}
+{% if user.can_review %}<a href="/applications/?status=Interview"><i>{% include 'icon.html' with name='calendar' %}</i>Interviews<strong>{{ interviews }}</strong></a>
+{% if user.candidate %}<a href="/applications/?status=Offer"><i>{% include 'icon.html' with name='star' %}</i>Offers<strong>{{ offers }}</strong></a>{% else %}<a href="/applications/?status=Hired"><i>{% include 'icon.html' with name='tick' %}</i>Hired<strong>{{ hires }}</strong></a>{% endif %}{% endif %}</div>
+{% if user.is_staff %}<article class="section"><h3>Platform management</h3><div class="actions section">
+{% if perms.portal.view_user %}<a class="outline" href="/admin/portal/user/">Accounts · {{ people }}</a><a class="outline" href="/admin/portal/user/?role__exact=candidate&amp;is_staff__exact=0">Candidates · {{ candidates }}</a><a class="outline" href="/admin/portal/user/?role__exact=recruiter&amp;is_staff__exact=0">Recruiters · {{ recruiters }}</a>{% endif %}
+{% if perms.portal.view_company %}<a class="outline" href="/admin/portal/company/">Companies</a>{% endif %}{% if perms.portal.view_job %}<a class="outline" href="/admin/portal/job/">Jobs</a>{% endif %}{% if user.can_review %}<a class="outline" href="/applications/">Review applications</a>{% endif %}<a href="/admin/">All permitted tools →</a></div></article>{% endif %}
+{% if user.can_review %}
+<div class="split section overview"><article><div class="row"><h3>Application activity</h3><a href="/reports/">Analytics →</a></div><p>{{ weekly }} submitted in the last 7 days</p>
+<div class="plot">{% for day,count,height in week %}<div title="{{ day }} · {{ count }}"><b>{{ count }}</b><i style="height:{{ height }}%"></i><small>{{ day|date:"D" }}</small></div>{% endfor %}</div></article>
+{% if user.candidate %}<article class="completion"><small>Career profile</small><h2>{{ completion }}% complete</h2><progress max="100" value="{{ completion }}" aria-label="Profile completion"></progress>
+<p>{% if missing %}Add your {{ missing|join:", " }} to complete your profile.{% else %}Keep your experience and résumé up to date.{% endif %}</p><a class="btn" href="/profile/">Edit profile →</a></article>
+{% else %}<article class="activity"><h3>Latest activity</h3>{% for event in activity %}<a href="{% url 'application' event.application_id %}"><strong>{{ event.stage }} · {{ event.application.job }}</strong><small>{{ event.created|timesince }} ago</small></a>{% empty %}<p>New submissions and hiring decisions will appear here.</p>{% endfor %}</article>{% endif %}</div>
+<div class="row section"><h2>Recent applications</h2><a href="/applications/">View all →</a></div>{% include 'rows.html' %}{% endif %}
+{% if not user.is_staff or perms.portal.view_job %}<h2 class="section">{% if user.candidate %}Saved jobs{% else %}Recent postings{% endif %}</h2>{% include 'cards.html' %}{% endif %}{% endblock %}

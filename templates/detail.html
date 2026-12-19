@@ -1,0 +1,11 @@
+{% extends 'base.html' %}{% load portal_ui %}{% block content %}
+<a href="/jobs/">← All jobs</a>
+<div class="split section"><article class="copy"><div class="company"><span class="avatar">{{ job.company.name|first|upper }}</span><a href="{% url 'company' job.company_id %}">{{ job.company }} ↗</a></div>
+<h1>{{ job }}</h1><div class="tags"><span>{{ job.city }}</span><span>{{ job.mode }}</span><span>{{ job.kind }}</span></div>
+<hr><h3>About the role</h3>{{ job.description|linebreaks }}<h3>Required skills</h3><div class="tags">{% for skill in job.skills|tags %}<span>{{ skill }}</span>{% endfor %}</div></article>
+<article><small class="kicker">Annual pay</small><h2>{{ job.salary|money }}</h2><p>Apply by {{ job.deadline }}</p>
+{% if not job.available %}<p class="status Rejected">Applications closed</p>{% endif %}
+<div class="actions">{% if application %}<a class="btn" href="{% url 'application' application.pk %}">Track application</a>
+{% elif user.pk == job.company.owner_id %}<a class="btn" href="{% url 'job_edit' job.pk %}">Edit job</a>
+{% elif job.available and user.candidate or not user.is_authenticated and job.available %}<a class="btn" href="{% url 'apply' job.pk %}">Apply now →</a>{% endif %}
+{% include 'bookmark.html' %}</div></article></div>{% endblock %}

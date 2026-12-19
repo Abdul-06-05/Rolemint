@@ -1,0 +1,23 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+collected/
+.vscode/
+qa/*.png
+
+listener_backup.ora
+.venv-local/
+
+# Local installation and packaging
+LOCAL-SETUP.md
+FILES.txt
+.env.*
+!.env.example
+*.ora
+*.zip
+*.log
+*.pem
+*.key
+*.sqlite3
+media/

@@ -1,0 +1,39 @@
+{% load static portal_ui %}<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% firstof title request.resolver_match.url_name|capfirst 'Careers' %} · Rolemint</title>
+<link rel="stylesheet" href="{% static 'site.css' %}"><script src="{% static 'site.js' %}" defer></script></head>
+<body class="{% if user.is_authenticated %}workspace{% else %}public{% endif %}">
+{% include "icons.html" %}{% section request as nav_section %}
+<a href="#main" class="skip">Skip to content</a>
+{% if user.is_authenticated %}
+<aside id="navigation">{% include 'brand.html' %}
+<nav aria-label="Workspace"><small>Workspace</small>
+<a href="{% url 'dashboard' %}" {% if nav_section == 'dashboard' %}aria-current="page"{% endif %}>{% include 'icon.html' with name='grid' %}Overview</a>
+<a href="{% url 'listings' %}" {% if nav_section == 'listings' %}aria-current="page"{% endif %}>{% include 'icon.html' with name='search' %}Find jobs</a>
+{% if user.recruiter %}<a href="{% url 'manage' %}" {% if nav_section == 'manage' %}aria-current="page"{% endif %}>{% include 'icon.html' with name='bag' %}My postings</a>{% endif %}
+{% if user.can_review %}<a href="{% url 'applications' %}" {% if nav_section == 'applications' %}aria-current="page"{% endif %}>{% include 'icon.html' with name='file' %}{% if user.recruiter %}Applicants{% else %}Applications{% endif %}</a>{% endif %}
+{% if user.candidate %}<a href="{% url 'saved' %}" {% if nav_section == 'saved' %}aria-current="page"{% endif %}>{% include 'icon.html' with name='bookmark' %}Saved jobs</a>{% endif %}
+{% if user.can_review %}<a href="{% url 'reports' %}" {% if nav_section == 'reports' %}aria-current="page"{% endif %}>{% include 'icon.html' with name='chart' %}Analytics</a>{% endif %}
+<a href="{% url 'notices' %}" {% if nav_section == 'notices' %}aria-current="page"{% endif %}>{% include 'icon.html' with name='bell' %}Notifications {% if unread %}<b class="badge">{{ unread }}</b>{% endif %}</a>
+<small>Account</small>
+{% if user.is_staff %}<a href="{% url 'admin:index' %}">{% include 'icon.html' with name='grid' %}Administration</a>{% else %}<a href="{% url 'profile' %}" {% if nav_section == 'profile' %}aria-current="page"{% endif %}>{% include 'icon.html' with name='user' %}{% if user.recruiter %}Company profile{% else %}My profile{% endif %}</a>{% endif %}
+<a href="{% url 'account' %}" {% if nav_section == 'account' %}aria-current="page"{% endif %}>{% include 'icon.html' with name='lock' %}Account settings</a></nav>
+<form action="{% url 'logout' %}" method="post">{% csrf_token %}<button>{% include 'icon.html' with name='exit' %}Log out</button></form></aside>
+<header class="top"><button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navigation">{% include 'icon.html' with name='menu' %}</button>
+<strong>{% if user.is_staff %}Admin{% else %}{{ user.get_role_display }}{% endif %} workspace</strong>
+<a class="bell" href="{% url 'notices' %}" aria-label="Notifications">{% include 'icon.html' with name='bell' %}{% if unread %}<i></i>{% endif %}</a>
+<a class="identity" href="{% url 'account' %}"><span class="avatar">{{ user|stringformat:"s"|first|upper }}</span><strong>{{ user|truncatechars:22 }}</strong></a></header>
+{% else %}
+<header class="publicnav"><div class="wrap">{% include 'brand.html' %}
+<button id="menu" aria-expanded="false" aria-controls="navigation" aria-label="Toggle navigation">{% include 'icon.html' with name='menu' %}</button>
+<nav id="navigation"><a href="{% url 'listings' %}" {% if nav_section == 'listings' %}aria-current="page"{% endif %}>{% include 'icon.html' with name='search' %}Find jobs</a><a href="{% url 'register' %}?role=recruiter">For employers</a><a class="login" href="{% url 'login' %}">Log in</a><a class="btn" href="{% url 'register' %}">Get started {% include "icon.html" with name="arrow" %}</a></nav></div></header>
+{% endif %}
+<main id="main" class="wrap">{% for message in messages %}<div role="alert" class="alert {{ message.tags }}">{{ message }}<button type="button" aria-label="Dismiss" data-dismiss>×</button></div>{% endfor %}
+{% block content %}{% endblock %}
+{% if results.paginator.num_pages > 1 %}<nav class="row pager" aria-label="Pagination">
+{% if results.has_previous %}<a href="{% querystring page=results.previous_page_number %}">← Previous</a>{% endif %}<span>Page {{ results.number }} of {{ results.paginator.num_pages }}</span>
+{% if results.has_next %}<a href="{% querystring page=results.next_page_number %}">Next →</a>{% endif %}</nav>{% endif %}</main>
+{% if not user.is_authenticated %}<footer><div class="wrap row">{% include "brand.html" %}<a href="/jobs/">Explore jobs</a><a href="/register/?role=recruiter">Start hiring</a></div></footer>{% endif %}
+<dialog id="confirm" aria-labelledby="confirm-heading"><h2 id="confirm-heading">Confirm action</h2><p></p><form method="dialog" class="actions"><button class="outline" value="cancel" autofocus>Cancel</button><button value="yes">Confirm</button></form></dialog>
+</body></html>
+

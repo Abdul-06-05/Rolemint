@@ -1,0 +1,4 @@
+{% extends 'base.html' %}{% block content %}<div class="row heading"><h1>Notifications</h1>
+{% if unread %}<form method="post">{% csrf_token %}<button>Mark all as read</button></form>{% endif %}</div>
+<div class="table">{% for n in results %}<div class="row posting {% if not n.seen %}unread{% endif %}"><div>{% if not n.seen %}<span class="status Interview">New</span>{% endif %} {{ n.message }}<small>{{ n.created }}</small></div>
+{% if n.application_id and user.can_review %}<a href="{% url 'application' n.application_id %}">Open →</a>{% endif %}</div>{% empty %}<div class="empty">{% include "icon.html" with name="bell" %}<h3>You're all caught up</h3><p>Application updates will appear here.</p></div>{% endfor %}</div>{% endblock %}

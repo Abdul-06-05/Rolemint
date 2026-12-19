@@ -1,0 +1,10 @@
+{% extends 'base.html' %}{% block content %}<div class="row heading"><h1>{% if user.recruiter %}Applicants{% else %}Applications{% endif %}</h1>
+<div class="tabs"><a href="{% querystring view=None page=None %}" {% if not board %}aria-current="page"{% endif %}>{% include "icon.html" with name="list" %}List</a><a href="{% querystring view='board' page=None %}" {% if board %}aria-current="page"{% endif %}>{% include "icon.html" with name="grid" %}Board</a></div></div>
+<form class="search filters">
+{% if board %}<input type="hidden" name="view" value="board">{% endif %}
+<label>{% include "icon.html" with name="search" %}<input name="q" aria-label="Search applications" maxlength="120" placeholder="{% if user.candidate %}Role or company{% else %}Candidate or role{% endif %}" value="{{ request.GET.q }}"></label>
+{% if not user.candidate %}<select name="job" aria-label="Job"><option value="">All jobs</option>{% for job in jobs %}<option value="{{ job.pk }}" {% if request.GET.job == job.pk|stringformat:"s" %}selected{% endif %}>{{ job }} #{{ job.pk }}</option>{% endfor %}</select>{% endif %}
+<select name="status" aria-label="Stage"><option value="">All stages</option>{% for s in stages %}<option {% if request.GET.status == s %}selected{% endif %}>{{ s }}</option>{% endfor %}</select><button>Filter</button></form>
+<div class="row section"><strong>{{ results.paginator.count }} result{{ results.paginator.count|pluralize }}{% if board and results.has_other_pages %} · Board shows this page{% endif %}</strong><a href="/applications/">Reset filters</a></div>
+{% if board %}<div class="board" tabindex="0" aria-label="Application board">{% for label,items in board %}<section><span class="status {{ label }}">{{ label }} · {{ items|length }}</span>
+{% for app in items %}<a href="{% url 'application' app.pk %}">{{ app.job }}<small>{% if user.candidate %}{{ app.job.company }}{% else %}{{ app.candidate }}{% endif %}</small><small>{{ app.created|date }}</small></a>{% empty %}<p>No applications</p>{% endfor %}</section>{% endfor %}</div>{% else %}{% include 'rows.html' %}{% endif %}{% endblock %}

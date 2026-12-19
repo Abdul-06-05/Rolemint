@@ -1,0 +1,2 @@
+{% if user.candidate %}<form method="post" action="{% url 'bookmark' job.pk %}">{% csrf_token %}
+{% if job.pk in saved %}<button class="mark filled" aria-label="Unsave {{ job }}" title="Remove bookmark" name="remove" value="1">{% include 'icon.html' with name='bookmark' %}</button>{% elif job.available %}<button class="mark" aria-label="Save {{ job }}" title="Save job">{% include 'icon.html' with name='bookmark' %}</button>{% endif %}</form>{% endif %}

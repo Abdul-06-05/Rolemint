@@ -1,0 +1,5 @@
+{% extends 'admin/base.html' %}{% load static %}
+{% block title %}{{ title }} · Rolemint administration{% endblock %}
+{% block branding %}<div id="site-name"><a href="{% url 'admin:index' %}">Rolemint <strong>Administration</strong></a></div>{% endblock %}
+{% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="{% static 'admin.css' %}">{% endblock %}
+{% block nav-global %}<a href="{% url 'dashboard' %}">← Dashboard</a>{% endblock %}
