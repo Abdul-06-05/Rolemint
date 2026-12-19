@@ -10,6 +10,14 @@ A Django recruitment portal for candidates, recruiters and administrators. Rolem
 | [Recruiter](previews/recruiter1366.png) | Publish openings, review applicants on a hiring board, update stages and export CSV reports. |
 | [Administration](previews/staff1366.png) | Manage users, companies and postings with Django permissions. |
 
+## Screenshots
+
+| Candidate dashboard | Recruiter dashboard | Platform dashboard |
+| --- | --- | --- |
+| [![Candidate dashboard](previews/candidate1366.png)](previews/candidate1366.png) | [![Recruiter dashboard](previews/recruiter1366.png)](previews/recruiter1366.png) | [![Platform dashboard](previews/staff1366.png)](previews/staff1366.png) |
+
+[Browse all 28 screenshots](SCREENSHOTS.md) · [Hiring pipeline](previews/pipeline.png) · [Analytics](previews/analytics.png) · [Mobile views](SCREENSHOTS.md#mobile-and-tablet)
+
 ## Technology
 
 Python, Django 5.2, Oracle Database 21c XE, HTML, CSS and JavaScript. The application stores submitted résumés as Oracle BLOBs. Each application retains its own copy when the candidate updates their profile.
